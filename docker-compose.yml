@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  # ── API principal ────────────────────────────────────────────────────────────
+  api:
+    build: .
+    container_name: omc_leads_api
+    ports:
+      - "8000:8000"           # host:contenedor
+    environment:
+      # Para usar PostgreSQL con Docker, cambia a la URL de abajo
+      DATABASE_URL: sqlite:///./omc_leads.db
+      # DATABASE_URL: postgresql://omc_user:omc_pass@db:5432/omc_leads
+      API_KEY: omc-secret-key-2024
+      RATE_LIMIT: 60/minute
+      AI_PROVIDER: mock
+      ANTHROPIC_API_KEY: ""
+      OPENAI_API_KEY: ""
+    volumes:
+      # Persistir la BD SQLite fuera del contenedor
+      - ./data:/app/data
+    depends_on: []            # Cambiar a [db] si se activa PostgreSQL
+    restart: unless-stopped
+
+  # ── PostgreSQL (opcional — descomentar para usar en lugar de SQLite) ──────────
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: omc_postgres
+  #   environment:
+  #     POSTGRES_USER: omc_user
+  #     POSTGRES_PASSWORD: omc_pass
+  #     POSTGRES_DB: omc_leads
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data:

@@ -1,0 +1,23 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+fastapi==0.115.5          # Framework web principal
+uvicorn[standard]==0.32.1  # Servidor ASGI para producción y desarrollo
+
+# ── Base de datos ─────────────────────────────────────────────────────────────
+sqlalchemy==2.0.36        # ORM — compatible con SQLite, PostgreSQL, MySQL
+# Para PostgreSQL: pip install psycopg2-binary
+# Para MySQL:      pip install pymysql
+
+# ── Validación ────────────────────────────────────────────────────────────────
+pydantic[email]==2.10.3   # Validación de schemas + validación de email
+python-dotenv==1.0.1      # Carga variables de entorno desde .env
+
+# ── Seguridad y Rate Limiting ─────────────────────────────────────────────────
+slowapi==0.1.9            # Rate limiting para FastAPI (wrapper de limits)
+
+# ── Tests ─────────────────────────────────────────────────────────────────────
+pytest==8.3.4
+httpx==0.28.1             # Cliente HTTP async — requerido por TestClient de FastAPI
+
+# ── IA (opcionales — solo necesarios si usas el proveedor real) ───────────────
+# anthropic==0.40.0       # SDK de Anthropic Claude — descomenta si tienes API key
+# openai==1.57.0          # SDK de OpenAI — descomenta si usas GPT-4
